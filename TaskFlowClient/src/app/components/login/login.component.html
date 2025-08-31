@@ -1,0 +1,69 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login to TaskFlow</h2>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    formControlName="username"
+                    class="form-control"
+                    [class.is-invalid]="
+                        loginForm.get('username')?.invalid &&
+                        loginForm.get('username')?.touched
+                    "
+                />
+                <div
+                    *ngIf="
+                        loginForm.get('username')?.invalid &&
+                        loginForm.get('username')?.touched
+                    "
+                    class="error-text"
+                >
+                    Username is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    formControlName="password"
+                    class="form-control"
+                    [class.is-invalid]="
+                        loginForm.get('password')?.invalid &&
+                        loginForm.get('password')?.touched
+                    "
+                />
+                <div
+                    *ngIf="
+                        loginForm.get('password')?.invalid &&
+                        loginForm.get('password')?.touched
+                    "
+                    class="error-text"
+                >
+                    Password is required
+                </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="!loginForm.valid"
+            >
+                Login
+            </button>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a routerLink="/register">Register here</a>
+        </div>
+    </div>
+</div>
